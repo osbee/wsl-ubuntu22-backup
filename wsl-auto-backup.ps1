@@ -6,7 +6,7 @@ param(
     [int]$KeepBackups = 5
 )
 
-$DistroName = "Ubuntu-22.04"
+$DistroName = "Ubuntu"
 $Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm"
 $BackupFile = Join-Path $BackupDir "wsl-backup_$Timestamp.tar"
 
