@@ -1,37 +1,33 @@
-# WSL Ubuntu 22.04 Backup
+# WSL Ubuntu Backup
 
-## Contents
-- `ubuntu22-wsl-backup.tar` - Full WSL instance export (restore with `wsl --import`)
-- `restore-wsl.sh` - Automated restoration script
-- `packages.txt` - List of installed packages
+Automated backup system for WSL Ubuntu.
+
+## Backup Files
+
+**Latest backup location:** `C:\Users\Administrator\My Drive\wsl-backup_2026-04-11_00-59.tar`
 
 ## Quick Restore
 
-### Option 1: Full Restore from Tar (Recommended)
 ```powershell
 wsl --shutdown
-wsl --import Ubuntu-22.04 C:\WSL\instances\Ubuntu-22.04 C:\path\to\ubuntu22-wsl-backup.tar
-wsl -d Ubuntu-22.04
+wsl --import Ubuntu C:\WSL "C:\Users\Administrator\My Drive\wsl-backup_2026-04-11_00-59.tar"
+wsl --set-default Ubuntu
 ```
 
-### Option 2: Fresh Install + Restore Packages
-```bash
-# Install Ubuntu fresh
-winget install Canonical.Ubuntu.2204
+## Scripts
 
-# Apply packages
-sudo dpkg --set-selections < packages.txt
-sudo apt-get dselect-upgrade
-```
+- `wsl-auto-backup.ps1` - Backup script (keeps last 5 backups)
+- `setup-wsl-backup-task.ps1` - Scheduled task setup (runs daily at 8 AM)
 
-## Backup Location
-The full `.tar` backup is stored in:
-`C:\Users\Administrator\Downloads\ubuntu22-wsl-backup.tar`
+## Auto-Backup Status
 
-## Last Backup
-Backup created: 2026-04-10
+- **Schedule:** Daily at 8:00 AM
+- **Location:** C:\Users\Administrator\My Drive\
+- **Keeps:** Last 5 backups
 
 ## Notes
-- Backup size: ~160MB compressed
+
+- Backup is ~926 MB compressed
 - WSL version: 2
-- Distribution: Ubuntu 22.04.2 LTS
+- Distribution: Ubuntu
+- Stored locally and syncs to Google Drive
